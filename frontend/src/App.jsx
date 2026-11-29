@@ -1,27 +1,33 @@
-import { Routes, Route, Link } from 'react-router-dom'
+import { Routes, Route } from 'react-router-dom'
+import { AuthProvider } from './contexts/AuthContext'
+import ProtectedRoute from './components/ProtectedRoute'
 import Landing from './pages/Landing'
-import Logo from './components/Logo'
-
-// Temporary page. We replace these in Phase 3.
-function ComingSoon({ title }) {
-  return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-green-50 px-6 text-center">
-      <Logo />
-      <h1 className="text-3xl font-bold text-green-900">{title}</h1>
-      <p className="text-gray-600">This page will be built in Phase 3.</p>
-      <Link to="/" className="font-medium text-green-700 hover:underline">
-        ← Back to Home
-      </Link>
-    </div>
-  )
-}
+import Login from './pages/Login'
+import Register from './pages/Register'
+import ForgotPassword from './pages/ForgotPassword'
+import ResetPassword from './pages/ResetPassword'
+import Dashboard from './pages/Dashboard'
+import Profile from './pages/Profile'
+import ComingSoon from './pages/ComingSoon'
 
 export default function App() {
   return (
-    <Routes>
-      <Route path="/" element={<Landing />} />
-      <Route path="/login" element={<ComingSoon title="Login" />} />
-      <Route path="/register" element={<ComingSoon title="Register" />} />
-    </Routes>
+    <AuthProvider>
+      <Routes>
+        {/* Public pages */}
+        <Route path="/" element={<Landing />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
+
+        {/* Protected pages: login required */}
+        <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+        <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+        <Route path="/scanner" element={<ProtectedRoute><ComingSoon title="AI Waste Scanner" /></ProtectedRoute>} />
+        <Route path="/assistant" element={<ProtectedRoute><ComingSoon title="AI Recycling Assistant" /></ProtectedRoute>} />
+        <Route path="/history" element={<ProtectedRoute><ComingSoon title="Scan History" /></ProtectedRoute>} />
+      </Routes>
+    </AuthProvider>
   )
 }
