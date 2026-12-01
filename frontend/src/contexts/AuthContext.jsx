@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../services/supabaseClient'
-import { AuthContext } from './authContextObject'
+import { AuthContext } from './authContextObject'     
 
 export function AuthProvider({ children }) {
   const [session, setSession] = useState(null)
