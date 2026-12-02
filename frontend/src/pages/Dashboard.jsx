@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ScanSearch,
@@ -10,6 +11,7 @@ import {
 } from 'lucide-react'
 import DashboardLayout from '../components/DashboardLayout'
 import { useAuth } from '../hooks/useAuth'
+import { apiRequest } from '../services/api'
 
 const tips = [
   'Rinse food containers before recycling, because food residue can contaminate a batch.',
@@ -22,6 +24,14 @@ const tips = [
 export default function Dashboard() {
   const { user } = useAuth()
   const name = user?.user_metadata?.full_name || user?.email
+    // Temporary connection test: removed in Phase 9
+  const [apiStatus, setApiStatus] = useState('Checking...')
+
+  useEffect(() => {
+    apiRequest('/api/me')
+      .then((data) => setApiStatus(`Connected as ${data.email}`))
+      .catch((err) => setApiStatus(`Failed: ${err.message}`))
+  }, [])
 
   // Real numbers arrive in Phase 9. Until then we show a dash.
   const stats = [
@@ -37,6 +47,9 @@ export default function Dashboard() {
     <DashboardLayout>
       <h1 className="text-3xl font-bold text-green-900">Welcome, {name} 👋</h1>
       <p className="mt-2 text-gray-600">Here is your recycling overview.</p>
+      <p className="mt-2 inline-block rounded-lg bg-white px-3 py-1 text-xs text-gray-600 ring-1 ring-green-100">
+        Backend: {apiStatus}
+      </p>
 
       {/* Quick actions */}
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
