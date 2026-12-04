@@ -6,6 +6,7 @@ import { apiLimiter } from './middleware/rateLimit.js'
 import { notFound, errorHandler } from './middleware/errorHandler.js'
 import healthRoutes from './routes/health.js'
 import scanRoutes from './routes/scans.js'
+import chatRoutes from './routes/chat.js'
 
 const app = express()
 
@@ -24,6 +25,7 @@ app.use('/api', apiLimiter)
 // Routes
 app.use('/api', healthRoutes)
 app.use('/api', scanRoutes)
+app.use('/api', chatRoutes)
 
 // Errors (these must come last)
 app.use(notFound)
