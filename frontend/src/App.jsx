@@ -9,6 +9,7 @@ import ResetPassword from './pages/ResetPassword'
 import Dashboard from './pages/Dashboard'
 import Profile from './pages/Profile'
 import ComingSoon from './pages/ComingSoon'
+import Scanner from './pages/Scanner'
 
 export default function App() {
   return (
@@ -24,7 +25,7 @@ export default function App() {
         {/* Protected pages: login required */}
         <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
         <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
-        <Route path="/scanner" element={<ProtectedRoute><ComingSoon title="AI Waste Scanner" /></ProtectedRoute>} />
+        <Route path="/scanner" element={<ProtectedRoute><Scanner /></ProtectedRoute>} />
         <Route path="/assistant" element={<ProtectedRoute><ComingSoon title="AI Recycling Assistant" /></ProtectedRoute>} />
         <Route path="/history" element={<ProtectedRoute><ComingSoon title="Scan History" /></ProtectedRoute>} />
       </Routes>
