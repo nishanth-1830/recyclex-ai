@@ -8,7 +8,6 @@ import {
   Recycle,
   Leaf,
   ImageOff,
-  Link as LinkIcon,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import DashboardLayout from '../components/DashboardLayout'
