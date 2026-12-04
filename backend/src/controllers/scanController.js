@@ -159,3 +159,24 @@ export async function deleteScan(req, res, next) {
     next(err)
   }
 }
+export async function getStats(req, res, next) {
+  try {
+    const { data, error } = await supabaseAdmin
+      .from('waste_scans')
+      .select('recyclable_status')
+      .eq('user_id', req.user.id)
+
+    if (error) throw httpError(500, 'Could not load your statistics.')
+
+    const stats = {
+      total: data.length,
+      recyclable: data.filter((s) => s.recyclable_status === 'Recyclable').length,
+      non_recyclable: data.filter((s) => s.recyclable_status === 'Non-recyclable').length,
+      depends: data.filter((s) => s.recyclable_status === 'Depends on local recycling facilities').length,
+    }
+
+    res.json({ stats })
+  } catch (err) {
+    next(err)
+  }
+}

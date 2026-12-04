@@ -7,6 +7,7 @@ import {
   listScans,
   getScan,
   deleteScan,
+  getStats,
 } from '../controllers/scanController.js'
 
 const router = Router()
@@ -14,6 +15,7 @@ const router = Router()
 router.use(requireAuth)
 
 router.post('/scan', aiLimiter, uploadImage, createScan)
+router.get('/scans/stats', getStats)
 router.get('/scans', listScans)
 router.get('/scans/:id', getScan)
 router.delete('/scans/:id', deleteScan)
